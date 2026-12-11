@@ -1,0 +1,157 @@
+{
+ "roles": [
+  "owner",
+  "manager",
+  "billing",
+  "stock"
+ ],
+ "acl": {
+  "purchase": [
+   "owner",
+   "manager"
+  ],
+  "barcode": [
+   "owner",
+   "manager",
+   "stock"
+  ],
+  "karagir": [
+   "owner",
+   "manager"
+  ],
+  "orders": [
+   "owner",
+   "manager",
+   "billing"
+  ],
+  "sales": [
+   "owner",
+   "manager",
+   "billing"
+  ],
+  "inventory": [
+   "owner",
+   "manager",
+   "stock"
+  ],
+  "diamonds": [
+   "owner",
+   "manager",
+   "stock"
+  ],
+  "exchange": [
+   "owner",
+   "manager",
+   "billing"
+  ],
+  "delivery": [
+   "owner",
+   "manager",
+   "billing"
+  ],
+  "warranty": [
+   "owner",
+   "manager",
+   "billing"
+  ],
+  "ledger": [
+   "owner",
+   "manager"
+  ],
+  "sms": [
+   "owner",
+   "manager",
+   "billing"
+  ],
+  "templates": [
+   "owner",
+   "manager"
+  ],
+  "rates": [
+   "owner",
+   "manager"
+  ],
+  "audit": [
+   "owner",
+   "manager"
+  ],
+  "reports": [
+   "owner",
+   "manager"
+  ]
+ },
+ "readonly": [
+  "sales",
+  "audit"
+ ],
+ "purities": [
+  "24K",
+  "22K",
+  "18K",
+  "Silver"
+ ],
+ "templates": {
+  "Order Receipt": "{{Shop}}\nTel {{Phone}}\nORDER RECEIPT {{Order}}\nCustomer: {{Customer}}\nItem: {{Item}}\nAdvance paid Rs {{Advance ₹}}\nDue date: {{Due date}}\nStatus: {{Status}}\n----------------------------\nAdvance is adjusted against the final bill.",
+  "Receipt": "{{Shop}}\nTel {{Phone}}\nTAX INVOICE {{Invoice}}   {{Date}}\nCustomer: {{Customer}}\n----------------------------\n{{Item}} ({{Tag}})\nNet {{Net g}} g @ Rs {{Rate ₹}}/g + making Rs {{Making ₹}}\nTaxable   Rs {{Taxable}}\nCGST Rs {{CGST}}  SGST Rs {{SGST}}  IGST Rs {{IGST}}\nTotal     Rs {{Total}}\nOld gold  Rs {{Old gold}} (fine {{Fine g}} g)\nTo pay    Rs {{To pay}}\nPaid by   {{Payment}}\n----------------------------\nThank you. Please visit again.",
+  "SMS Bill": "Thank you {{Customer}}. Bill {{Invoice}} for Rs {{Total}}. {{Shop}} {{Phone}}",
+  "SMS Ready": "Your order {{Order}} is ready for pickup. {{Shop}} {{Phone}}"
+ },
+ "flow": {
+  "orders": [
+   "Placed",
+   "In progress",
+   "Ready",
+   "Delivered"
+  ],
+  "delivery": [
+   "Ready",
+   "Shipped",
+   "Delivered"
+  ],
+  "warranty": [
+   "Active",
+   "Claimed",
+   "Repairing",
+   "Returned"
+  ],
+  "karagir": [
+   "Issued",
+   "Received"
+  ],
+  "barcode": [
+   "New",
+   "Tagged"
+  ]
+ },
+ "frozen": {
+  "inventory": [
+   "Sold"
+  ],
+  "orders": [
+   "Delivered"
+  ],
+  "delivery": [
+   "Delivered"
+  ],
+  "warranty": [
+   "Returned"
+  ],
+  "karagir": [
+   "Received"
+  ],
+  "sales": [
+   "Void"
+  ]
+ },
+ "unique": {
+  "inventory": "Tag",
+  "orders": "Order",
+  "purchase": "Ref",
+  "diamonds": "Stone id"
+ },
+ "readers": {
+  "inventory": [
+   "billing"
+  ]
+ }
+}

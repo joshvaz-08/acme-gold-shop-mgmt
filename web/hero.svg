@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf3ee"/><stop offset=".55" stop-color="#f1d9de"/><stop offset="1" stop-color="#8a5a6e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e5a92b"/><stop offset="1" stop-color="#8f5b0a"/></linearGradient>
+<linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9d8ef"/></linearGradient></defs>
+<rect width="1200" height="380" fill="url(#bg)"/>
+<g fill="none" stroke="url(#gold)"><ellipse cx="800" cy="250" rx="150" ry="82" stroke-width="30" transform="rotate(-12 800 250)"/><ellipse cx="950" cy="262" rx="125" ry="70" stroke-width="24" transform="rotate(14 950 262)"/><path d="M560 20q120 190 400 90t240 40" stroke-width="5"/></g>
+<g stroke="#6fb0d6" stroke-width="2" fill="url(#gem)"><path d="M750 130l30-34h44l30 34-52 62z"/><path d="M750 130h104M780 96l22 96 22-96" fill="none"/>
+<circle cx="655" cy="100" r="9"/><circle cx="700" cy="126" r="11"/><circle cx="905" cy="125" r="11"/><circle cx="1010" cy="105" r="9"/><circle cx="890" cy="210" r="8"/><circle cx="925" cy="198" r="8"/><circle cx="962" cy="196" r="8"/></g>
+<g fill="#fff"><path d="M640 280l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M1090 40l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g></svg>

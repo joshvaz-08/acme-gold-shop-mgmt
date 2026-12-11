@@ -1,0 +1,8 @@
+.env
+node_modules/
+coverage/
+tests/logs/
+diagnostics-report.txt
+api-go/acme-api
+api-python/__pycache__/
+*.log

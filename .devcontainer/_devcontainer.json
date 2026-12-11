@@ -1,0 +1,1 @@
+{"name":"acme-kit","image":"mcr.microsoft.com/devcontainers/base:ubuntu","features":{"ghcr.io/devcontainers/features/docker-in-docker:2":{},"ghcr.io/devcontainers/features/node:1":{"version":"20"}},"forwardPorts":[8080],"hostRequirements":{"memory":"4gb"}}

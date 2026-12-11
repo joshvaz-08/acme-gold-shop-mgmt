@@ -1,0 +1,14 @@
+const test=require('node:test'),assert=require('node:assert/strict'),L=require('../shared/logic');
+const item={Item:'Gold ring',Tag:'T1','Net g':'4.250','Making ₹':'2400'};
+test('same-state bill splits CGST/SGST 1.5% each',()=>{const b=L.bill(item,6970,{customer:'A',Cash:'',supply:'Same state'});
+ assert.equal(b.Taxable,'32022.50');assert.equal(b.CGST,'480.34');assert.equal(b.IGST,'0.00');assert.equal(b.Total,'32983.18');assert.equal(b['To pay'],'32983.18');assert.equal(b.Payment,'Cash 32983.18')});
+test('inter-state bill uses 3% IGST only',()=>{const b=L.bill(item,6970,{customer:'A',supply:'Other state'});assert.equal(b.CGST,'0.00');assert.equal(b.IGST,'960.68');assert.equal(b.Total,'32983.18')});
+test('split payments with old gold must add up',()=>{const b=L.bill(item,6970,{customer:'A',old:'1000',Cash:'10000',UPI:'21983.18'});assert.equal(b['To pay'],'31983.18');assert.equal(b.Payment,'Cash 10000.00 + UPI 21983.18');
+ assert.throws(()=>L.bill(item,6970,{old:'1000',Cash:'5'}),/add up to 31983.18/)});
+test('guards: bad old gold, negative payment',()=>{assert.throws(()=>L.bill(item,6970,{old:'-1'}),/Old gold/);assert.throws(()=>L.bill(item,6970,{old:'99999999'}),/Old gold/);assert.throws(()=>L.bill(item,6970,{Cash:'-5',UPI:'32988.18'}),/negative/)});
+test('sms is simulated',()=>assert.deepEqual(L.sms('x','y'),{To:'x',Message:'y',Status:'Simulated'}));
+test('seed has synthetic data in every module, diamonds with 4C',()=>{const s=L.seed(),m=new Set(s.map(a=>a[0]));
+ for(const k of Object.keys(L.ACL).filter(k=>!['reports','audit'].includes(k)))assert.ok(m.has(k),k);
+ const d=s.filter(a=>a[0]==='diamonds');assert.equal(d.length,3);assert.ok(d[0][1].Clarity&&d[0][1].Colour&&d[0][1].Cut&&d[0][1].Carat);
+ const sales=s.filter(a=>a[0]==='sales');assert.equal(sales.length,6);assert.ok(sales.some(a=>+a[1].IGST>0))});
+test('RBAC matrix',()=>{assert.ok(L.ACL.purchase.includes('owner'));assert.ok(!L.ACL.purchase.includes('billing'));assert.ok(L.ACL.inventory.includes('stock'));assert.ok(!L.ACL.sales.includes('stock'))});
